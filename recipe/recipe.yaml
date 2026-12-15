@@ -22,7 +22,8 @@ requirements:
     - if: cross_target_platform is startingwith('linux')
       then:
         - gcc_${{ cross_target_platform }}
-        - sysroot_${{ target_platform }} >=${{ target_c_stdlib_version }}
+        - if: linux
+          then: sysroot_${{ target_platform }} >=${{ target_c_stdlib_version }}
     - if: cross_target_platform is startingwith('osx')
       then:
         - clang_${{ cross_target_platform }}
